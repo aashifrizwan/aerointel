@@ -58,3 +58,18 @@ def test_period_filter():
     assert (
         get_metric(app, "Bookings").value != "500"
     )
+
+
+def test_clearing_filters_restores_baseline():
+    app = AppTest.from_file(
+        Path(__file__).resolve().parents[1] / "app.py"
+    ).run(timeout=30)
+
+    app.multiselect[1].set_value(["JED-CAI"]).run()
+
+    assert get_metric(app, "Bookings").value == "57"
+
+    app.multiselect[1].set_value([]).run()
+
+    assert not app.exception
+    assert get_metric(app, "Bookings").value == "500"
