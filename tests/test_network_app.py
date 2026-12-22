@@ -84,3 +84,25 @@ def test_capacity_constraint():
     assert get_metric(
         app, "Scenario load factor"
     ).value == "100.0%"
+
+
+def test_scenario_unit_economics():
+    app = open_network_page()
+
+    assert not app.exception
+
+    assert get_metric(
+        app, "Scenario RASK"
+    ).value == "0.4644 SAR"
+
+    assert get_metric(
+        app, "Scenario CASK"
+    ).value == "0.3195 SAR"
+
+    assert get_metric(
+        app, "RASK - CASK"
+    ).value == "0.1448 SAR"
+
+    assert get_metric(
+        app, "Passenger yield"
+    ).value == "0.4828 SAR"

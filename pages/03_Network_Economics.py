@@ -338,6 +338,44 @@ col4.metric(
     f"{unserved_demand:,}",
 )
 
+
+# Scenario unit economics
+
+col1, col2, col3, col4 = st.columns(4)
+
+col1.metric(
+    "Scenario RASK",
+    f"{scenario['rask']:.4f} SAR",
+)
+
+col2.metric(
+    "Scenario CASK",
+    f"{scenario['cask']:.4f} SAR",
+)
+
+unit_contribution = (
+    scenario["rask"] - scenario["cask"]
+)
+
+col3.metric(
+    "RASK - CASK",
+    f"{unit_contribution:.4f} SAR",
+)
+
+yield_value = scenario["passenger_yield"]
+
+col4.metric(
+    "Passenger yield",
+    f"{yield_value:.4f} SAR"
+    if yield_value is not None else "N/A",
+)
+
+st.caption(
+    "Unit revenue, cost and contribution are expressed "
+    "per available seat-kilometre. Passenger yield is "
+    "expressed per revenue passenger-kilometre."
+)
+
 belf = scenario["break_even_load_factor"]
 
 if belf is None:
