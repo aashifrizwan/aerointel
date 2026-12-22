@@ -1,5 +1,5 @@
-streamlit
-pandas
-numpy
-plotly
-pytest
+streamlit==1.69.0
+pandas==3.1.2
+numpy==2.5.5
+plotly==7.2.0
+pytest==9.2.0
