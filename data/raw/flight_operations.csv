@@ -1,0 +1,7 @@
+route,aircraft_type,seats_per_flight,distance_km,flights,passengers,average_fare_sar,ancillary_per_passenger_sar,fuel_cost_per_flight_sar,nonfuel_cost_per_flight_sar,variable_cost_per_passenger_sar
+RUH-DXB,A320neo,180,870,60,8640,420,85,18000,27000,35
+DXB-RUH,A320neo,180,870,60,9180,440,80,18000,27000,35
+JED-CAI,A320neo,180,1220,45,7290,480,95,24000,29000,40
+CAI-JED,A320neo,180,1220,45,6885,460,100,24000,29000,40
+RUH-IST,A320neo,180,2450,30,4320,720,110,42000,35000,45
+JED-DMM,A320neo,180,1210,35,4410,290,65,22000,28000,30
